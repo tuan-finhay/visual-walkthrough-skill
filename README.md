@@ -8,6 +8,7 @@
 
 **Tiếng Việt** · [English](README.en.md)
 
+[![skills.sh](https://skills.sh/b/tuan-finhay/visual-walkthrough-skill)](https://www.skills.sh/tuan-finhay/visual-walkthrough-skill/visual-walkthrough)
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-1f5a41)](SKILL.md)
 ![Output: single HTML file](https://img.shields.io/badge/output-single%20HTML%20file-2f7d5b)
 ![Runtime dependencies: none](https://img.shields.io/badge/runtime%20deps-none-2f7d5b)
@@ -38,7 +39,25 @@ Người đọc bấm qua khoảng 5 đến 10 bước ngắn. Cả bài chỉ d
 
 ## Cài đặt
 
-Với Claude Code, clone vào thư mục skill cá nhân:
+### Qua skills.sh (khuyên dùng)
+
+Skill có trên [skills.sh](https://www.skills.sh/tuan-finhay/visual-walkthrough-skill/visual-walkthrough). Cài cho Claude Code bằng một lệnh, cần Node.js 22.20 trở lên:
+
+```bash
+npx skills add tuan-finhay/visual-walkthrough-skill -g -a claude-code
+```
+
+Bỏ `-g` để cài riêng cho project đang mở. Bỏ `-a claude-code` để chọn agent khác như Cursor hay Codex.
+
+Cập nhật lên bản mới:
+
+```bash
+npx skills update visual-walkthrough -g
+```
+
+### Bằng git
+
+Clone vào thư mục skill cá nhân của Claude Code:
 
 ```bash
 git clone https://github.com/tuan-finhay/visual-walkthrough-skill.git ~/.claude/skills/visual-walkthrough
@@ -46,7 +65,7 @@ git clone https://github.com/tuan-finhay/visual-walkthrough-skill.git ~/.claude/
 
 Muốn cả team dùng chung trong một repo, chép các file vào `.claude/skills/visual-walkthrough/` của repo đó rồi commit.
 
-Cập nhật lên bản mới:
+Cập nhật bản cài bằng git:
 
 ```bash
 git -C ~/.claude/skills/visual-walkthrough pull

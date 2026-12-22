@@ -8,6 +8,7 @@
 
 [Tiếng Việt](README.md) · **English**
 
+[![skills.sh](https://skills.sh/b/tuan-finhay/visual-walkthrough-skill)](https://www.skills.sh/tuan-finhay/visual-walkthrough-skill/visual-walkthrough)
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-1f5a41)](SKILL.md)
 ![Output: single HTML file](https://img.shields.io/badge/output-single%20HTML%20file-2f7d5b)
 ![Runtime dependencies: none](https://img.shields.io/badge/runtime%20deps-none-2f7d5b)
@@ -38,7 +39,25 @@ Readers click through about 5 to 10 short steps. The whole lesson uses one scene
 
 ## Install
 
-For Claude Code, clone into your personal skills folder:
+### With skills.sh (recommended)
+
+The skill is listed on [skills.sh](https://www.skills.sh/tuan-finhay/visual-walkthrough-skill/visual-walkthrough). Install it for Claude Code with one command (Node.js 22.20 or later):
+
+```bash
+npx skills add tuan-finhay/visual-walkthrough-skill -g -a claude-code
+```
+
+Drop `-g` to install it for the current project only. Drop `-a claude-code` to choose another agent, such as Cursor or Codex.
+
+Update to the latest version:
+
+```bash
+npx skills update visual-walkthrough -g
+```
+
+### With git
+
+Clone into your personal Claude Code skills folder:
 
 ```bash
 git clone https://github.com/tuan-finhay/visual-walkthrough-skill.git ~/.claude/skills/visual-walkthrough
@@ -46,7 +65,7 @@ git clone https://github.com/tuan-finhay/visual-walkthrough-skill.git ~/.claude/
 
 To share it with everyone on a repository, copy the files into that repository's `.claude/skills/visual-walkthrough/` and commit them.
 
-Update to the latest version:
+Update a git install:
 
 ```bash
 git -C ~/.claude/skills/visual-walkthrough pull
