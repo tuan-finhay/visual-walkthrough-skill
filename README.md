@@ -6,6 +6,8 @@
 
 **Skill cho Claude: biến một hệ thống, luồng xử lý hay quy trình thành trang giải thích từng bước, có hình isometric chuyển động.**
 
+**Tiếng Việt** · [English](README.en.md)
+
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-1f5a41)](SKILL.md)
 ![Output: single HTML file](https://img.shields.io/badge/output-single%20HTML%20file-2f7d5b)
 ![Runtime dependencies: none](https://img.shields.io/badge/runtime%20deps-none-2f7d5b)
