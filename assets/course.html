@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course</title>
+<style>
+/* ============================================================
+   COURSE INDEX STYLES - do not edit per course. Same tokens as
+   the lesson template so the two feel like one product.
+   ============================================================ */
+:root{
+  --bg:#faf6f0; --surface:#fffdf9; --sunken:#f3ece3; --line:#e9e0d5; --line-strong:#d6cbbd;
+  --ink:#1e1b18; --ink-2:#4a443e; --ink-3:#7d756c;
+  --accent:#2f7d5b;
+  --accent-strong:color-mix(in srgb,var(--accent) 84%,#000);
+  --accent-wash:color-mix(in srgb,var(--accent) 13%,var(--surface));
+  --accent-line:color-mix(in srgb,var(--accent) 28%,var(--surface));
+  --accent-ink:color-mix(in srgb,var(--accent) 68%,var(--ink));
+  --on-accent:#fff;
+  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:16px; --pad:28px;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#191715; --surface:#201d1b; --sunken:#282421; --line:#312c28; --line-strong:#463f39;
+  --ink:#f1ebe4; --ink-2:#cdc5bc; --ink-3:#978e85;
+  --accent-strong:color-mix(in srgb,var(--accent) 78%,#fff);
+  --accent-wash:color-mix(in srgb,var(--accent) 22%,var(--surface));
+  --accent-line:color-mix(in srgb,var(--accent) 40%,var(--surface));
+  --accent-ink:color-mix(in srgb,var(--accent) 42%,#fff);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand svg{width:30px;height:30px;flex:none}
+.brand>div{min-width:0}
+.brand b{display:block;font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.3}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink-2);transition:border-color .15s,color .15s}
+.icon-btn:hover{border-color:var(--line-strong);color:var(--ink)}
+:root[data-theme="dark"] .i-moon,:root:not([data-theme="dark"]) .i-sun{display:none}
+
+.wrap{max-width:1080px;margin:0 auto;padding:40px var(--pad) 56px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.hero h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+.hero p{margin:12px 0 0;color:var(--ink-2);font-size:16.5px;line-height:1.55;max-width:58ch;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;font-weight:600;color:var(--ink-2)}
+.facts svg{width:14px;height:14px}
+.cta{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap;min-width:0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 20px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:15px;border:1px solid var(--accent);transition:background .15s;max-width:100%;min-width:0}
+.btn:hover{background:var(--accent-strong)}
+.btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
+.reset{border:0;background:none;padding:6px 2px;font-size:13px;font-weight:600;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+.reset:hover{color:var(--ink)}
+
+.prog{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:20px 22px;display:flex;align-items:center;gap:18px}
+.ring{width:92px;height:92px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .track{stroke:var(--sunken)}
+.ring .bar{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1) .35s}
+.prog small{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+.prog b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.prog b i{font-style:normal;font-size:17px;color:var(--ink-3);font-weight:600;letter-spacing:0}
+.prog span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:2px}
+
+.chapter{margin-top:40px}
+.chapter h2{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.chapter h2 span{font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.lesson{position:relative;display:flex;flex-direction:column;gap:10px;min-height:168px;padding:18px 20px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;transition:border-color .18s,transform .18s,box-shadow .18s}
+.lesson:hover{border-color:var(--accent-line);transform:translateY(-2px);box-shadow:0 10px 26px -14px rgba(60,40,20,.28)}
+.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sunken);color:var(--ink-2);font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.num svg{width:17px;height:17px;stroke-width:2.6}
+.is-started .num{background:var(--accent-wash);color:var(--accent-ink)}
+.is-done .num{background:var(--accent);color:var(--on-accent)}
+.state{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:650;background:var(--sunken);color:var(--ink-3);white-space:nowrap}
+.is-started .state,.is-done .state{background:var(--accent-wash);color:var(--accent-ink)}
+.is-next .state::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.lesson h3{margin:2px 0 0;font-size:17.5px;font-weight:700;letter-spacing:-.015em;line-height:1.3;text-wrap:balance}
+.lesson p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5;text-wrap:pretty;flex:1}
+.lesson-meta{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);font-weight:500}
+.lesson-meta svg{width:13px;height:13px}
+.lesson-meta .go{margin-left:auto;color:var(--accent-ink);opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s}
+.lesson-meta .go svg{width:16px;height:16px}
+.lesson:hover .go{opacity:1;transform:none}
+.lesson-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent}
+.lesson-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:0 3px 3px 0;transition:width .9s cubic-bezier(.2,.8,.2,1) .4s}
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+
+.is-intro .top{animation:drop-in .5s cubic-bezier(.2,.75,.25,1) both}
+.is-intro .hero>div:first-child>*{animation:rise .55s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(.06s + var(--i,0)*.07s)}
+.is-intro .prog{animation:rise .55s cubic-bezier(.2,.75,.25,1) .3s both}
+.is-intro .chapter h2{animation:rise .5s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(.4s + var(--i)*.05s)}
+.is-intro .lesson{animation:rise .55s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(.45s + var(--i)*.06s)}
+@keyframes drop-in{from{opacity:0;transform:translateY(-10px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+#errors{position:fixed;left:16px;right:16px;top:12px;z-index:9;background:#b3261e;color:#fff;border-radius:12px;padding:12px 16px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+@media (max-width:820px){
+  :root{--pad:16px}
+  .wrap{padding-top:26px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:22px}
+  .cta{gap:6px 14px}
+  .hero h1{font-size:27px}.hero p{font-size:15.5px}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l9 5-9 5-9-5zM3 13.5l9 5 9-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><path d="M4 18.5h5v-5h5v-5h6"/></symbol>
+</svg>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 6.3v12.6L16 28.5 5 21.9V9.3z" fill="var(--accent)"/><path d="M16 15.8L5 9.3 16 3l11 6.3z" fill="#fff" fill-opacity=".34"/><path d="M16 15.8v12.7l11-6.6V9.3z" fill="#000" fill-opacity=".16"/></svg>
+    <div><b id="brand"></b><small id="brand-sub"></small></div>
+  </div>
+  <button class="icon-btn" id="theme" aria-label="Toggle light / dark theme"><svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg></button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1 id="title" style="--i:0"></h1>
+      <p id="summary" style="--i:1"></p>
+      <div class="facts" id="facts" style="--i:2"></div>
+      <div class="cta" style="--i:3"><a class="btn" id="cta"></a><button class="reset" id="reset" hidden></button></div>
+    </div>
+    <aside class="prog" aria-live="polite">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="42"/><circle class="bar" id="ring" cx="50" cy="50" r="42" pathLength="1"/></svg>
+      <div><small id="prog-label"></small><b id="prog-num"></b><span id="prog-sub"></span></div>
+    </aside>
+  </section>
+  <div id="chapters"></div>
+  <p class="foot" id="foot"></p>
+</main>
+<div id="errors" hidden></div>
+
+<script>
+/* ===== COURSE START ===== written by scripts/sync_course.py from course.json; replace from this line down to the matching end marker */
+window.COURSE = {
+  id: 'web-foundations',          // short, unique: progress is stored under it. Every lesson uses the same id.
+  brand: 'How the Web Works',
+  brandSub: 'Foundations for new engineers',
+  title: 'How the Web Works',
+  summary: 'Short visual lessons that follow one request from the browser to the database and back.',
+  lang: 'en',                     // 'en' or 'vi'
+  accent: '#2f7d5b',
+  // Either chapters: [{ title, lessons: [...] }] or a flat lessons: [...]
+  chapters: [
+    { title: 'Basics', lessons: [
+      { title: 'The trip of one request', summary: 'DNS, the load balancer, app servers and the database, in order.', href: '01-request.html', steps: 5, minutes: 3 },
+      { title: 'Caching', summary: 'Where copies are kept, and when they go stale.', href: '02-caching.html', steps: 6, minutes: 4 },
+    ] },
+  ],
+};
+/* ===== COURSE END ===== */
+</script>
+
+<script>
+/* ============================================================
+   ENGINE - do not edit per course.
+   Progress is written by each lesson page (LESSON.course.id) into
+   localStorage under "vw:<id>", keyed by the lesson's file name,
+   and is also carried in the links between pages when the course
+   is opened straight from disk (see vwStore).
+   ============================================================ */
+(function () {
+const CO = window.COURSE || {}, $ = id => document.getElementById(id), root = document.documentElement;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ic = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
+const UI = Object.assign({
+  en: { lessons: '{n} lessons', min: '{m} min', steps: '{n} steps', progress: 'Progress', doneOf: 'lessons done', none: 'Not started yet', some: 'Keep going', all: 'Course complete', start: 'Start', resume: 'Continue: {t}', again: 'Review from the start', todo: 'Not started', doing: 'Step {s} of {n}', done: 'Done', next: 'Up next', reset: 'Reset progress', foot: 'Progress is saved in this browser only.' },
+  vi: { lessons: '{n} bài', min: '{m} phút', steps: '{n} bước', progress: 'Tiến độ', doneOf: 'bài đã xong', none: 'Chưa bắt đầu', some: 'Tiếp tục nhé', all: 'Đã hoàn thành khoá học', start: 'Bắt đầu', resume: 'Học tiếp: {t}', again: 'Xem lại từ đầu', todo: 'Chưa học', doing: 'Bước {s} / {n}', done: 'Đã xong', next: 'Tiếp theo', reset: 'Xoá tiến độ', foot: 'Tiến độ chỉ lưu trên trình duyệt này.' },
+}[CO.lang === 'vi' ? 'vi' : 'en'], CO.ui || {});
+const errors = [];
+const chapters = CO.chapters || (CO.lessons ? [{ title: '', lessons: CO.lessons }] : []);
+const lessons = chapters.flatMap(c => c.lessons || []);
+if (!CO.id) errors.push('COURSE.id is missing (progress cannot be stored)');
+if (!lessons.length) errors.push('COURSE has no lessons');
+lessons.forEach((l, i) => { if (!l.title || !l.href) errors.push('lesson ' + (i + 1) + ': needs a title and an href'); });
+{ const seen = new Set(); lessons.forEach(l => { const k = fileOf(l.href); if (seen.has(k)) errors.push('two lessons point at "' + k + '"'); seen.add(k); }); }
+
+function fileOf(href) { return decodeURIComponent(String(href || '').split('#')[0].split('?')[0].split('/').pop()); }
+function vwStore(id) {   // course progress: kept in localStorage, and also carried in the links between pages when they are opened straight from disk, where pages may not share storage
+  const KEY = 'vw:' + id, carry = !/^https?:$/.test(location.protocol);
+  let mem = {};
+  const merge = (a, b) => { const ra = a._r || 0, rb = b._r || 0; if (ra !== rb) return ra > rb ? a : b; const o = {}; if (ra) o._r = ra; for (const k of new Set(Object.keys(a).concat(Object.keys(b)))) { if (k === '_r') continue; const x = a[k] || {}, y = b[k] || {}; o[k] = { step: Math.max(x.step || 0, y.step || 0), n: y.n || x.n || 0, done: !!(x.done || y.done) }; } return o; };
+  const read = () => { try { mem = merge(mem, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {} return mem; };
+  const write = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
+  const m = /[#&]p=([^&]*)/.exec(location.hash);
+  if (m) { try { mem = merge(read(), JSON.parse(decodeURIComponent(m[1]))); write(); } catch (e) {} }
+  return {
+    carried: !!m, read,
+    set(file, step, n, done) { read(); const o = {}; o[file] = { step, n, done }; mem = merge(mem, o); write(); },
+    reset() { mem = { _r: Date.now() }; write(); },
+    link(href) { if (!carry || /^([a-z]+:|#)/i.test(href)) return href; const i = href.indexOf('#'), base = i < 0 ? href : href.slice(0, i), frag = i < 0 ? '' : href.slice(i + 1).replace(/&?p=[^&]*/, ''); return base + '#' + (frag ? frag + '&' : '') + 'p=' + encodeURIComponent(JSON.stringify(read())); },
+  };
+}
+const KEY = 'vw:' + CO.id, STORE = vwStore(CO.id || 'course');
+if (STORE.carried) { try { history.replaceState(null, '', '#'); } catch (e) {} }
+const load = () => STORE.read();
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || !STORE) return; a.dataset.to = a.dataset.to || a.getAttribute('href'); a.setAttribute('href', STORE.link(a.dataset.to)); }, true);
+
+function draw() {
+  const all = load(), st = lessons.map(l => all[fileOf(l.href)] || null);
+  const doneN = st.filter(p => p && p.done).length, started = st.some(Boolean), nextI = st.findIndex(p => !(p && p.done));
+  let k = 0;
+  $('chapters').innerHTML = chapters.map((c, ci) => '<section class="chapter">' + (c.title ? '<h2 style="--i:' + ci + '">' + esc(c.title) + '<span>' + UI.lessons.replace('{n}', (c.lessons || []).length) + '</span></h2>' : '') + '<div class="grid">' + (c.lessons || []).map(l => {
+    const i = k++, p = st[i], done = p && p.done, n = (p && p.n) || l.steps, cls = done ? ' is-done' : p ? ' is-started' : '', pct = done ? 100 : p && n ? Math.round(Math.min(p.step, n) / n * 100) : 0;
+    const state = done ? UI.done : p ? UI.doing.replace('{s}', p.step).replace('{n}', n || '?') : i === nextI ? UI.next : UI.todo;
+    const href = p && !done && p.step > 1 ? l.href.split('#')[0] + '#/' + p.step : l.href;
+    return '<a class="lesson' + cls + (i === nextI ? ' is-next' : '') + '" style="--i:' + i + '" href="' + esc(href) + '"><div class="lesson-top"><span class="num">' + (done ? ic('check') : String(i + 1).padStart(2, '0')) + '</span><span class="state">' + state + '</span></div><h3>' + esc(l.title) + '</h3><p>' + esc(l.summary || '') + '</p><div class="lesson-meta">' + (l.steps ? ic('steps') + UI.steps.replace('{n}', l.steps) : '') + (l.steps && l.minutes ? '<span>·</span>' : '') + (l.minutes ? ic('clock') + UI.min.replace('{m}', l.minutes) : '') + '<span class="go">' + ic('chev') + '</span></div><div class="lesson-bar"><i data-w="' + pct + '"></i></div></a>';
+  }).join('') + '</div></section>').join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => { document.querySelectorAll('.lesson-bar i').forEach(b => { b.style.width = b.dataset.w + '%'; }); $('ring').style.strokeDashoffset = lessons.length ? 1 - doneN / lessons.length : 1; }));
+  $('prog-label').textContent = UI.progress;
+  $('prog-num').innerHTML = doneN + '<i> / ' + lessons.length + '</i>';
+  $('prog-sub').textContent = doneN === lessons.length && lessons.length ? UI.all : started ? UI.doneOf : UI.none;
+  const target = lessons[nextI < 0 ? 0 : nextI], tp = st[nextI < 0 ? 0 : nextI];
+  if (target) { $('cta').href = tp && !tp.done && tp.step > 1 ? target.href.split('#')[0] + '#/' + tp.step : target.href; $('cta').innerHTML = '<span>' + esc(nextI < 0 ? UI.again : started ? UI.resume.replace('{t}', target.title) : UI.start) + '</span>' + ic('chev'); }
+  $('reset').hidden = !started; $('reset').textContent = UI.reset;
+}
+
+document.title = CO.title || document.title; root.lang = CO.lang || 'en';
+$('brand').textContent = CO.brand || CO.title || ''; $('brand-sub').textContent = CO.brandSub || ''; $('brand-sub').hidden = !CO.brandSub;
+$('title').textContent = CO.title || ''; $('summary').textContent = CO.summary || '';
+const mins = lessons.reduce((n, l) => n + (l.minutes || 0), 0);
+$('facts').innerHTML = '<span>' + ic('layers') + UI.lessons.replace('{n}', lessons.length) + '</span>' + (mins ? '<span>' + ic('clock') + UI.min.replace('{m}', mins) + '</span>' : '');
+$('foot').textContent = UI.foot;
+if (CO.accent) root.style.setProperty('--accent', CO.accent);
+let saved = null; try { saved = localStorage.getItem('vw:theme'); } catch (e) {}
+root.dataset.theme = CO.theme || saved || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+$('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('vw:theme', root.dataset.theme); } catch (e) {} };
+$('reset').onclick = () => { STORE.reset(); draw(); };
+root.classList.add('is-intro'); setTimeout(() => root.classList.remove('is-intro'), 2400);
+draw();
+addEventListener('pageshow', e => { if (e.persisted) draw(); });
+addEventListener('storage', e => { if (e.key === KEY) draw(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
+if (errors.length) { const b = $('errors'); b.hidden = false; b.textContent = 'Course has ' + errors.length + ' problem(s):\n' + errors.map(e => ' - ' + e).join('\n'); }
+window.__course = { errors, lessons, draw };
+})();
+</script>
+</body>
+</html>
