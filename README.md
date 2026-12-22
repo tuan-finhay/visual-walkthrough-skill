@@ -12,6 +12,7 @@
 ![Output: single HTML file](https://img.shields.io/badge/output-single%20HTML%20file-2f7d5b)
 ![Runtime dependencies: none](https://img.shields.io/badge/runtime%20deps-none-2f7d5b)
 ![UI: vi | en](https://img.shields.io/badge/UI-vi%20%7C%20en-eda93a)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2f7d5b)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/tuan-finhay/visual-walkthrough-skill)](../../commits)
 
 [Cài đặt](#cài-đặt) · [Cách dùng](#cách-dùng) · [Tạo course](#tạo-course-nhiều-bài) · [Cấu trúc repo](#cấu-trúc-repo)
@@ -94,3 +95,7 @@ Script cần Python 3, và Node để tự đọc tiêu đề cùng số bước
 | [`assets/course.html`](assets/course.html) | Mẫu trang index của course |
 | [`scripts/sync_course.py`](scripts/sync_course.py) | Đồng bộ các trang trong một course |
 | [`docs/images/`](docs/images) | Ảnh dùng trong README và khi share link |
+
+## Giấy phép
+
+Phát hành theo giấy phép [MIT](LICENSE).

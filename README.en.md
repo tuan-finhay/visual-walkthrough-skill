@@ -12,6 +12,7 @@
 ![Output: single HTML file](https://img.shields.io/badge/output-single%20HTML%20file-2f7d5b)
 ![Runtime dependencies: none](https://img.shields.io/badge/runtime%20deps-none-2f7d5b)
 ![UI: vi | en](https://img.shields.io/badge/UI-vi%20%7C%20en-eda93a)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2f7d5b)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/tuan-finhay/visual-walkthrough-skill)](../../commits)
 
 [Install](#install) · [Usage](#usage) · [Courses](#build-a-course) · [Repository layout](#repository-layout)
@@ -94,3 +95,7 @@ It needs Python 3, plus Node to read each lesson's title and step count automati
 | [`assets/course.html`](assets/course.html) | Template for a course's index page |
 | [`scripts/sync_course.py`](scripts/sync_course.py) | Keeps the pages of a course in sync |
 | [`docs/images/`](docs/images) | Images for the README and link previews |
+
+## License
+
+Released under the [MIT License](LICENSE).
